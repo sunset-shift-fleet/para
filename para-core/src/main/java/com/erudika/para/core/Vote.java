@@ -26,6 +26,7 @@ import static com.erudika.para.core.Votable.VoteValue.UP;
 import com.erudika.para.utils.Config;
 import com.erudika.para.utils.Pager;
 import com.erudika.para.utils.Utils;
+import java.io.Serial;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -41,7 +42,7 @@ import javax.validation.constraints.NotBlank;
  * @author Alex Bogdanovski [alex@erudika.com]
  */
 public class Vote implements ParaObject {
-	private static final long serialVersionUID = 1L;
+	@Serial private static final long serialVersionUID = 1L;
 
 	@Stored @Locked private String id;
 	@Stored @Locked private Long timestamp;

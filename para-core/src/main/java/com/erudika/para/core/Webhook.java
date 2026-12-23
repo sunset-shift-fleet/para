@@ -23,6 +23,7 @@ import com.erudika.para.core.utils.ParaObjectUtils;
 import com.erudika.para.utils.Config;
 import com.erudika.para.utils.Pager;
 import com.erudika.para.utils.Utils;
+import java.io.Serial;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -38,7 +39,7 @@ import org.slf4j.LoggerFactory;
  * @author Alex Bogdanovski [alex@erudika.com]
  */
 public class Webhook extends Sysprop {
-	private static final long serialVersionUID = 1L;
+	@Serial private static final long serialVersionUID = 1L;
 
 	@Stored @NotBlank @URL private String targetUrl;
 	@Stored private String secret;
@@ -396,7 +397,7 @@ public class Webhook extends Sysprop {
 			webhooks = Para.getSearch().findTerms(appid, Utils.type(Webhook.class), terms, true, p);
 			webhooks.stream().filter(webhook -> typeFilterMatches(webhook, payload)).
 					forEach(webhook -> Para.getQueue().push(webhook.buildPayloadAsJSON(
-					(eventValue instanceof String) ? (String) eventValue : eventName, payload)));
+					(eventValue instanceof String s) ? s : eventName, payload)));
 		} while (!webhooks.isEmpty());
 	}
 
@@ -404,10 +405,9 @@ public class Webhook extends Sysprop {
 		if (StringUtils.isBlank(webhook.getTypeFilter()) || App.ALLOW_ALL.equals(webhook.getTypeFilter())) {
 			return true;
 		}
-		if (paraObjects instanceof ParaObject) {
-			return webhook.getTypeFilter().equalsIgnoreCase(((ParaObject) paraObjects).getType());
-		} else if (paraObjects instanceof List) {
-			List<?> list = (List) paraObjects;
+		if (paraObjects instanceof ParaObject object) {
+			return webhook.getTypeFilter().equalsIgnoreCase(object.getType());
+		} else if (paraObjects instanceof List<?> list) {
 			if (!list.isEmpty() && list.get(0) instanceof ParaObject) {
 				return webhook.getTypeFilter().equalsIgnoreCase(((ParaObject) list.get(0)).getType());
 			}

@@ -420,7 +420,7 @@ public final class ParaObjectUtils {
 	 * @param props properties to apply to the object.
 	 */
 	private static <P> void setUserDefinedProperties(P pojo, Map<String, Object> props) {
-		if (props != null && pojo instanceof Sysprop) {
+		if (props != null && pojo instanceof Sysprop sysprop) {
 			for (Map.Entry<String, Object> entry : props.entrySet()) {
 				String name = entry.getKey();
 				Object value = entry.getValue();
@@ -428,9 +428,9 @@ public final class ParaObjectUtils {
 				// which are not defined as Java class fields
 				if (!PropertyUtils.isReadable(pojo, name) || isPropertiesFieldOfDifferentType(name, value)) {
 					if (value == null) {
-						((Sysprop) pojo).removeProperty(name);
+						sysprop.removeProperty(name);
 					} else {
-						((Sysprop) pojo).addProperty(name, value);
+						sysprop.addProperty(name, value);
 					}
 				}
 			}

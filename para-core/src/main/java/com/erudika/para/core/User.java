@@ -27,6 +27,7 @@ import com.erudika.para.utils.Config;
 import com.erudika.para.utils.Pager;
 import com.erudika.para.utils.Utils;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.io.Serial;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -41,7 +42,7 @@ import org.slf4j.LoggerFactory;
  * @author Alex Bogdanovski [alex@erudika.com]
  */
 public class User implements ParaObject {
-	private static final long serialVersionUID = 1L;
+	@Serial private static final long serialVersionUID = 1L;
 	private static Logger logger = LoggerFactory.getLogger(User.class);
 
 	@Stored @Locked private String id;
@@ -736,8 +737,8 @@ public class User implements ParaObject {
 		}
 		ParaObject s = CoreUtils.getInstance().getDao().read(u.getAppid(), identifier);
 		if (s != null) {
-			if (s instanceof Sysprop) {
-				String storedHash = (String) ((Sysprop) s).getProperty(Config._PASSWORD);
+			if (s instanceof Sysprop sysprop) {
+				String storedHash = (String) sysprop.getProperty(Config._PASSWORD);
 				return Utils.bcryptMatches(password, storedHash);
 			} else {
 				LoggerFactory.getLogger(User.class).

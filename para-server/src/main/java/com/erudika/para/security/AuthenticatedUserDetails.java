@@ -21,6 +21,7 @@ import com.erudika.para.core.App;
 import com.erudika.para.core.User;
 import com.erudika.para.core.User.Roles;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.io.Serial;
 import java.util.Collection;
 import java.util.Collections;
 import org.springframework.security.core.GrantedAuthority;
@@ -32,7 +33,7 @@ import org.springframework.security.core.userdetails.UserDetails;
  * @author Alex Bogdanovski [alex@erudika.com]
  */
 public class AuthenticatedUserDetails implements UserDetails {
-	private static final long serialVersionUID = 1L;
+	@Serial private static final long serialVersionUID = 1L;
 
 	private User user;
 

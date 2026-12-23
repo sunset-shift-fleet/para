@@ -270,8 +270,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
 			for (ConfigValue configValue : (ConfigList) cv) {
 				try {
-					if (configValue instanceof ConfigList) {
-						for (ConfigValue role : (ConfigList) configValue) {
+					if (configValue instanceof ConfigList list) {
+						for (ConfigValue role : list) {
 							String r = ((String) role.unwrapped()).toUpperCase().trim();
 							// check if any HTTP methods appear here
 							HttpMethod m = HttpMethod.resolve(r);

@@ -18,6 +18,7 @@
 package com.erudika.para.security;
 
 import com.erudika.para.core.App;
+import java.io.Serial;
 import java.util.Map;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 
@@ -27,7 +28,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
  */
 public class LDAPAuthentication extends UsernamePasswordAuthenticationToken {
 
-	private static final long serialVersionUID = 1L;
+	@Serial private static final long serialVersionUID = 1L;
 
 	private App app;
 

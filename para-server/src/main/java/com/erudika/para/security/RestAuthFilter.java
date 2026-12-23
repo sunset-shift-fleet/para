@@ -137,8 +137,8 @@ public class RestAuthFilter extends GenericFilterBean implements InitializingBea
 		String reqUri = request.getRequestURI();
 		String method = request.getMethod();
 		App parentApp;
-		if (userAuth instanceof JWTAuthentication) {
-			parentApp = ((JWTAuthentication) userAuth).getApp();
+		if (userAuth instanceof JWTAuthentication authentication) {
+			parentApp = authentication.getApp();
 		} else {
 			parentApp = SecurityUtils.getAuthenticatedApp();
 		}

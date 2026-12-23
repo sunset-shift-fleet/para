@@ -19,6 +19,7 @@ package com.erudika.para.security;
 
 import com.erudika.para.core.App;
 import com.nimbusds.jwt.SignedJWT;
+import java.io.Serial;
 
 /**
  * Represents a user authentication with JWT.
@@ -26,7 +27,7 @@ import com.nimbusds.jwt.SignedJWT;
  */
 public class JWTAuthentication extends UserAuthentication {
 
-	private static final long serialVersionUID = 1L;
+	@Serial private static final long serialVersionUID = 1L;
 
 	private App app;
 	private SignedJWT jwt;

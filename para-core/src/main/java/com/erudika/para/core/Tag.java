@@ -24,6 +24,7 @@ import com.erudika.para.annotations.Stored;
 import com.erudika.para.utils.Config;
 import com.erudika.para.utils.Pager;
 import com.erudika.para.utils.Utils;
+import java.io.Serial;
 import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 import javax.validation.constraints.NotBlank;
@@ -33,7 +34,7 @@ import javax.validation.constraints.NotBlank;
  * @author Alex Bogdanovski [alex@erudika.com]
  */
 public class Tag implements ParaObject {
-	private static final long serialVersionUID = 1L;
+	@Serial private static final long serialVersionUID = 1L;
 	private static final String PREFIX = Utils.type(Tag.class).concat(Config.SEPARATOR);
 
 	@Stored @Locked private String id;

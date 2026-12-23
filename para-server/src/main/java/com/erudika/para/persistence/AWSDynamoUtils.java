@@ -839,7 +839,7 @@ public final class AWSDynamoUtils {
 	private static void waitForActive(String table, String region) {
 		WaiterResponse<DescribeTableResponse> waiterResponse = getClient(region).waiter().
 				waitUntilTableExists(r -> r.tableName(table));
-		if (!waiterResponse.matched().response().isPresent()) {
+		if (waiterResponse.matched().response().isEmpty()) {
 			logger.warn("DynamoDB table {} did not become active!", table);
 		}
 	}

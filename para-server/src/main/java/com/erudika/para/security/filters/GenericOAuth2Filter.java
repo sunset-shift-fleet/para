@@ -184,7 +184,7 @@ public class GenericOAuth2Filter extends AbstractAuthenticationProcessingFilter 
 
 			if (profile != null && profile.containsKey(accountIdParam)) {
 				Object accid = profile.get(accountIdParam);
-				String oauthAccountId = accid instanceof String ? (String) accid : String.valueOf(accid);
+				String oauthAccountId = accid instanceof String s ? s : String.valueOf(accid);
 				String email = getEmailFromProfile(profile, emailParam, oauthAccountId, emailDomain);
 				String pic = getPictureFromProfile(profile, pictureParam);
 				String name = getNameFromProfile(profile, nameParam);

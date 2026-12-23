@@ -151,16 +151,16 @@ public abstract class Constraint {
 	 * @return a new constraint
 	 */
 	public static Constraint fromAnnotation(Annotation anno) {
-		if (anno instanceof Min) {
-			return min(((Min) anno).value());
-		} else if (anno instanceof Max) {
-			return max(((Max) anno).value());
-		} else if (anno instanceof Size) {
-			return size(((Size) anno).min(), ((Size) anno).max());
-		} else if (anno instanceof Digits) {
-			return digits(((Digits) anno).integer(), ((Digits) anno).fraction());
-		} else if (anno instanceof Pattern) {
-			return pattern(((Pattern) anno).regexp());
+		if (anno instanceof Min min) {
+			return min(min.value());
+		} else if (anno instanceof Max max) {
+			return max(max.value());
+		} else if (anno instanceof Size size) {
+			return size(size.min(), size.max());
+		} else if (anno instanceof Digits digits) {
+			return digits(digits.integer(), digits.fraction());
+		} else if (anno instanceof Pattern pattern) {
+			return pattern(pattern.regexp());
 		} else {
 			return new Constraint(VALIDATORS.get(anno.annotationType()),
 					simplePayload(VALIDATORS.get(anno.annotationType()))) {
@@ -302,8 +302,8 @@ public abstract class Constraint {
 	public static Constraint min(final Number min) {
 		return new Constraint("min", minPayload(min)) {
 			public boolean isValid(Object actualValue) {
-				return actualValue == null || (actualValue instanceof Number && min != null &&
-						min.longValue() <= ((Number) actualValue).longValue());
+				return actualValue == null || (actualValue instanceof Number n && min != null &&
+						min.longValue() <= n.longValue());
 			}
 		};
 	}
@@ -316,8 +316,8 @@ public abstract class Constraint {
 	public static Constraint max(final Number max) {
 		return new Constraint("max", maxPayload(max)) {
 			public boolean isValid(Object actualValue) {
-				return actualValue == null || (actualValue instanceof Number && max != null &&
-						max.longValue() >= ((Number) actualValue).longValue());
+				return actualValue == null || (actualValue instanceof Number n && max != null &&
+						max.longValue() >= n.longValue());
 			}
 		};
 	}
@@ -333,12 +333,12 @@ public abstract class Constraint {
 		return new Constraint("size", sizePayload(min, max)) {
 			public boolean isValid(Object actualValue) {
 				if (actualValue != null && min != null && max != null) {
-					if (actualValue instanceof String) {
-						return !isOutOfRange(((String) actualValue).length(), min, max);
-					} else if (actualValue instanceof Collection) {
-						return !isOutOfRange(((Collection) actualValue).size(), min, max);
-					} else if (actualValue instanceof Map) {
-						return !isOutOfRange(((Map) actualValue).size(), min, max);
+					if (actualValue instanceof String string) {
+						return !isOutOfRange(string.length(), min, max);
+					} else if (actualValue instanceof Collection collection) {
+						return !isOutOfRange(collection.size(), min, max);
+					} else if (actualValue instanceof Map map) {
+						return !isOutOfRange(map.size(), min, max);
 					} else if (actualValue.getClass().isArray()) {
 						return !isOutOfRange(ArrayUtils.getLength(actualValue), min, max);
 					} else {
@@ -399,8 +399,8 @@ public abstract class Constraint {
 		return new Constraint("pattern", patternPayload(regex)) {
 			public boolean isValid(Object actualValue) {
 				if (actualValue != null) {
-					if (regex != null && regex instanceof String) {
-						if (!(actualValue instanceof String) || !((String) actualValue).matches((String) regex)) {
+					if (regex != null && regex instanceof String string) {
+						if (!(actualValue instanceof String) || !((String) actualValue).matches(string)) {
 							return false;
 						}
 					}
@@ -435,8 +435,8 @@ public abstract class Constraint {
 		return new Constraint("false", simplePayload("false")) {
 			public boolean isValid(Object actualValue) {
 				if (actualValue != null) {
-					if ((actualValue instanceof Boolean && ((Boolean) actualValue))
-							|| (actualValue instanceof String && Boolean.parseBoolean((String) actualValue))) {
+					if ((actualValue instanceof Boolean boolean1 && boolean1)
+							|| (actualValue instanceof String string && Boolean.parseBoolean(string))) {
 						return false;
 					}
 				}
@@ -453,8 +453,8 @@ public abstract class Constraint {
 		return new Constraint("true", simplePayload("true")) {
 			public boolean isValid(Object actualValue) {
 				if (actualValue != null) {
-					if ((actualValue instanceof Boolean && !((Boolean) actualValue))
-							|| (actualValue instanceof String && !Boolean.parseBoolean((String) actualValue))) {
+					if ((actualValue instanceof Boolean boolean1 && !boolean1)
+							|| (actualValue instanceof String string && !Boolean.parseBoolean(string))) {
 						return false;
 					}
 				}
@@ -472,8 +472,8 @@ public abstract class Constraint {
 			public boolean isValid(Object actualValue) {
 				if (actualValue != null) {
 					long now = System.currentTimeMillis();
-					if ((actualValue instanceof Date && ((Date) actualValue).getTime() <= now)
-							|| (actualValue instanceof Number && ((Number) actualValue).longValue() <= now)) {
+					if ((actualValue instanceof Date date && date.getTime() <= now)
+							|| (actualValue instanceof Number number && number.longValue() <= now)) {
 						return false;
 					}
 				}
@@ -491,8 +491,8 @@ public abstract class Constraint {
 			public boolean isValid(Object actualValue) {
 				if (actualValue != null) {
 					long now = System.currentTimeMillis();
-					if ((actualValue instanceof Date && ((Date) actualValue).getTime() >= now)
-							|| (actualValue instanceof Number && ((Number) actualValue).longValue() >= now)) {
+					if ((actualValue instanceof Date date && date.getTime() >= now)
+							|| (actualValue instanceof Number number && number.longValue() >= now)) {
 						return false;
 					}
 				}
