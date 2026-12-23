@@ -46,7 +46,8 @@ public class GenericExceptionMapper implements ExceptionMapper<Exception> {
 	 * @return a response
 	 */
 	public Response toResponse(final Exception ex) {
-		if (ex instanceof WebApplicationException e) {
+		if (ex instanceof WebApplicationException) {
+			WebApplicationException e = (WebApplicationException) ex;
 			if (e.getResponse().getStatus() != Response.Status.NOT_FOUND.getStatusCode()) {
 				logger.error("API request error: {}", e.getMessage());
 			}

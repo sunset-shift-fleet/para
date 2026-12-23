@@ -110,8 +110,8 @@ public final class SecurityUtils {
 		App app = null;
 		if (SecurityContextHolder.getContext().getAuthentication() != null) {
 			Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-			if (auth instanceof JWTAuthentication authentication) {
-				app = authentication.getApp();
+			if (auth instanceof JWTAuthentication) {
+				app = ((JWTAuthentication) auth).getApp();
 			}
 		}
 		return app;
@@ -124,8 +124,8 @@ public final class SecurityUtils {
 		App app = null;
 		if (SecurityContextHolder.getContext().getAuthentication() != null) {
 			Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-			if (auth instanceof LDAPAuthentication authentication) {
-				app = authentication.getApp();
+			if (auth instanceof LDAPAuthentication) {
+				app = ((LDAPAuthentication) auth).getApp();
 			}
 		}
 		return app;

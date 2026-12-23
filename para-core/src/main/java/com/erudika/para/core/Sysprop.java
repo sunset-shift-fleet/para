@@ -26,7 +26,6 @@ import com.erudika.para.utils.Pager;
 import com.erudika.para.utils.Utils;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import java.io.Serial;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
@@ -40,7 +39,7 @@ import org.apache.commons.lang3.StringUtils;
  * @author Alex Bogdanovski [alex@erudika.com]
  */
 public class Sysprop implements ParaObject, Serializable {
-	@Serial private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
 	@Stored @Locked private String id;
 	@Stored @Locked private Long timestamp;

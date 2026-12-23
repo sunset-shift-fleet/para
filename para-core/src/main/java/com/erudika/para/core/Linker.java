@@ -24,7 +24,6 @@ import com.erudika.para.annotations.Stored;
 import com.erudika.para.utils.Config;
 import com.erudika.para.utils.Pager;
 import com.erudika.para.utils.Utils;
-import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +36,7 @@ import javax.validation.constraints.NotBlank;
  * @author Alex Bogdanovski [alex@erudika.com]
  */
 public final class Linker implements ParaObject, Serializable {
-	@Serial private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
 	@Stored @Locked private String id;
 	@Stored @Locked private Long timestamp;

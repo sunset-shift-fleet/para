@@ -17,7 +17,6 @@
  */
 package com.erudika.para.security;
 
-import java.io.Serial;
 import java.util.Collection;
 import java.util.Collections;
 import org.springframework.security.core.Authentication;
@@ -28,7 +27,7 @@ import org.springframework.security.core.GrantedAuthority;
  * @author Alex Bogdanovski [alex@erudika.com]
  */
 public class UserAuthentication implements Authentication {
-	@Serial private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
 	private final AuthenticatedUserDetails principal;
 	private final boolean authenticated;

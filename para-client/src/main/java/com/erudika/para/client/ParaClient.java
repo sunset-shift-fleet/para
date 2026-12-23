@@ -40,7 +40,7 @@ import java.io.Closeable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URISyntaxException;
-import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -130,13 +130,13 @@ public final class ParaClient implements Closeable {
 		SSLFactory sslFactory = null;
 		if (!StringUtils.isBlank(truststorePath)) {
 			sslFactory = SSLFactory.builder()
-					.withTrustMaterial(Path.of(truststorePath), truststorePass.toCharArray())
+					.withTrustMaterial(Paths.get(truststorePath), truststorePass.toCharArray())
 					.withProtocols(protocols).build();
 		}
 		if (!StringUtils.isBlank(keystorePath)) {
 			sslFactory = SSLFactory.builder()
-					.withIdentityMaterial(Path.of(keystorePath), keystorePass.toCharArray())
-					.withTrustMaterial(Path.of(truststorePath), truststorePass.toCharArray())
+					.withIdentityMaterial(Paths.get(keystorePath), keystorePass.toCharArray())
+					.withTrustMaterial(Paths.get(truststorePath), truststorePass.toCharArray())
 					.withProtocols(protocols).build();
 		}
 		if (sslFactory == null) {

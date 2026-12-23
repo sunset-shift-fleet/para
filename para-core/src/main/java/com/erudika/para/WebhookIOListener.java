@@ -44,12 +44,12 @@ public class WebhookIOListener implements IOListener {
 		if (method != null && !method.getName().startsWith("read")) {
 			Object paraObjects = getObjectsFromArguments(args);
 			// don't process webhooks for operations on webhook objects.
-			if (paraObjects == null || paraObjects instanceof Webhook || (paraObjects instanceof Sysprop sysprop &&
-					Utils.type(Webhook.class).equals(sysprop.getType()))) {
+			if (paraObjects == null || paraObjects instanceof Webhook || (paraObjects instanceof Sysprop &&
+					Utils.type(Webhook.class).equals(((Sysprop) paraObjects).getType()))) {
 				return;
 			}
 			Para.asyncExecute(() -> {
-				String appid = args.length > 0 && args[0] instanceof String s ? s :
+				String appid = args.length > 0 && args[0] instanceof String ? (String) args[0] :
 						Config.getRootAppIdentifier();
 				Webhook.sendEventPayloadToQueue(appid, method.getName(), true, paraObjects);
 			});
@@ -58,12 +58,13 @@ public class WebhookIOListener implements IOListener {
 
 	private Object getObjectsFromArguments(Object[] args) {
 		for (Object arg : args) {
-			if (arg != null && arg instanceof ParaObject object) {
-				return object;
+			if (arg != null && arg instanceof ParaObject) {
+				return (ParaObject) arg;
 			}
 		}
 		for (Object arg : args) {
-			if (arg != null && arg instanceof List<?> list) {
+			if (arg != null && arg instanceof List) {
+				List<?> list = (List) arg;
 				if (!list.isEmpty() && list.get(0) instanceof ParaObject) {
 					return list;
 				}

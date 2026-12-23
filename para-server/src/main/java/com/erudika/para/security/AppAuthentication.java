@@ -18,7 +18,6 @@
 package com.erudika.para.security;
 
 import com.erudika.para.core.App;
-import java.io.Serial;
 import java.util.Collection;
 import java.util.Collections;
 import org.springframework.security.core.Authentication;
@@ -30,7 +29,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
  * @author Alex Bogdanovski [alex@erudika.com]
  */
 public class AppAuthentication implements Authentication {
-	@Serial private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
 	private final transient App principal;
 	private final transient Object details;

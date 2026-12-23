@@ -53,8 +53,8 @@ public class ErrorFilter implements Filter {
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
 			throws IOException, ServletException {
-		if (request instanceof HttpServletRequest && response instanceof HttpServletResponse servletResponse) {
-			ErrorWrapperResponse wrapped = new ErrorWrapperResponse(servletResponse);
+		if (request instanceof HttpServletRequest && response instanceof HttpServletResponse) {
+			ErrorWrapperResponse wrapped = new ErrorWrapperResponse((HttpServletResponse) response);
 			try {
 				chain.doFilter(request, wrapped);
 				int status = wrapped.getStatus();
@@ -81,17 +81,17 @@ public class ErrorFilter implements Filter {
 	}
 
 	private void rethrow(Throwable ex) throws IOException, ServletException {
-		if (ex instanceof RuntimeException exception) {
-			throw exception;
+		if (ex instanceof RuntimeException) {
+			throw (RuntimeException) ex;
 		}
-		if (ex instanceof Error error) {
-			throw error;
+		if (ex instanceof Error) {
+			throw (Error) ex;
 		}
-		if (ex instanceof IOException exception1) {
-			throw exception1;
+		if (ex instanceof IOException) {
+			throw (IOException) ex;
 		}
-		if (ex instanceof ServletException exception2) {
-			throw exception2;
+		if (ex instanceof ServletException) {
+			throw (ServletException) ex;
 		}
 		throw new IllegalStateException(ex);
 	}

@@ -316,7 +316,8 @@ public class ParaServer extends SpringBootServletInitializer implements Ordered 
 
 			for (Connector y : server.getConnectors()) {
 				for (ConnectionFactory cf : y.getConnectionFactories()) {
-					if (cf instanceof HttpConnectionFactory dcf) {
+					if (cf instanceof HttpConnectionFactory) {
+						HttpConnectionFactory dcf = (HttpConnectionFactory) cf;
 						// support for X-Forwarded-Proto
 						// redirect back to https if original request uses it
 						if (Config.IN_PRODUCTION) {

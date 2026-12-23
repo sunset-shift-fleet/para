@@ -24,7 +24,6 @@ import com.erudika.para.annotations.Stored;
 import com.erudika.para.utils.Config;
 import com.erudika.para.utils.Pager;
 import com.erudika.para.utils.Utils;
-import java.io.Serial;
 import java.util.List;
 import java.util.Objects;
 import javax.validation.constraints.Size;
@@ -37,7 +36,7 @@ import javax.validation.constraints.NotBlank;
  * @see Linker
  */
 public class Address implements ParaObject {
-	@Serial private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
 	@Stored @Locked private String id;
 	@Stored @Locked private Long timestamp;

@@ -60,18 +60,18 @@ public class FieldFilter implements ContainerResponseFilter {
 				Object newEntity = null;
 				if (entity instanceof ParaObject) {
 					newEntity = getFilteredProperties(entity, fields);
-				} else if (entity instanceof Map map) {
-					if (map.containsKey("items")) {
+				} else if (entity instanceof Map) {
+					if (((Map) entity).containsKey("items")) {
 						List<Map<String, Object>> items = new ArrayList<>();
-						for (ParaObject item : (List<ParaObject>) map.get("items")) {
+						for (ParaObject item : (List<ParaObject>) ((Map) entity).get("items")) {
 							items.add(getFilteredProperties(item, fields));
 						}
-						map.put("items", items);
+						((Map) entity).put("items", items);
 						newEntity = entity;
 					}
-				} else if (entity instanceof List list) {
+				} else if (entity instanceof List) {
 					newEntity = new ArrayList<Map<String, Object>>();
-					if (!list.isEmpty() && ((List) entity).get(0) instanceof ParaObject) {
+					if (!((List) entity).isEmpty() && ((List) entity).get(0) instanceof ParaObject) {
 						for (ParaObject item : (List<ParaObject>) entity) {
 							((List) newEntity).add(getFilteredProperties(item, fields));
 						}

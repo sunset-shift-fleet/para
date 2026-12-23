@@ -25,7 +25,6 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
-import java.io.Serial;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import org.apache.commons.lang3.mutable.MutableInt;
@@ -75,7 +74,7 @@ public final class HumanTime implements Externalizable, Comparable<HumanTime> {
 	/**
 	 * The serial version UID.
 	 */
-	@Serial private static final long serialVersionUID = 5179328390732826722L;
+	private static final long serialVersionUID = 5179328390732826722L;
 	/**
 	 * One second.
 	 */

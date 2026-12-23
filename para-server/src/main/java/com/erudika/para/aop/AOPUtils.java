@@ -40,11 +40,12 @@ public final class AOPUtils {
 	protected static <T> List<T> getArgOfListOfType(Object[] args, Class<T> type) {
 		if (args != null) {
 			for (Object arg : args) {
-				if (arg != null && arg instanceof List<?> list) {
+				if (arg != null && arg instanceof List) {
+					List<T> list = (List) arg;
 					if (!list.isEmpty()) {
-						for (Object item : list) {
+						for (T item : list) {
 							if (item != null && type.isAssignableFrom(item.getClass())) {
-								return (List<T>) list;
+								return list;
 							}
 						}
 					}
@@ -57,8 +58,8 @@ public final class AOPUtils {
 	protected static ParaObject getArgOfParaObject(Object[] args) {
 		if (args != null) {
 			for (Object arg : args) {
-				if (arg != null && arg instanceof ParaObject object) {
-					return object;
+				if (arg != null && arg instanceof ParaObject) {
+					return (ParaObject) arg;
 				}
 			}
 		}
@@ -68,8 +69,8 @@ public final class AOPUtils {
 	protected static String getFirstArgOfString(Object[] args) {
 		if (args != null) {
 			for (Object arg : args) {
-				if (arg != null && arg instanceof String string) {
-					return string;
+				if (arg != null && arg instanceof String) {
+					return (String) arg;
 				}
 			}
 		}
